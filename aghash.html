@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Отбасымның ағашы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Nunito,'Segoe UI',Arial,sans-serif;color:#1e2b55;background:#fdf8ef;background-image:radial-gradient(at 0 0,#fff1c9,transparent 45%),radial-gradient(at 100% 100%,#e3f1ff,transparent 50%);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}a{color:inherit}
+.top{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#1d3a8f}.brand span{font-size:28px;background:#ffe08a;border-radius:14px;padding:6px 9px}
+.tb{display:flex;gap:8px}.sm{background:#fff;border:1.5px solid #e6e2f0;border-radius:14px;padding:10px 14px;font-weight:800;color:#1d3a8f;text-decoration:none;font-size:15px}
+.voBtn{background:linear-gradient(180deg,#ffb020,#ff7a00);color:#fff;border-color:transparent;box-shadow:0 4px 0 #c75a00}.voBtn.talk{background:linear-gradient(180deg,#3fd07a,#1aa857);box-shadow:0 4px 0 #0f7a3c}
+.wrap{max-width:1200px;margin:auto;padding:0 20px 30px}
+.sheet{background:#fff;border-radius:28px;padding:24px;box-shadow:0 14px 40px rgba(29,58,143,.08)}
+h1{font-size:clamp(26px,3.4vw,40px);margin:0 0 8px;color:#1d3a8f;line-height:1.1}.lead{font-size:18px;color:#5b6685;margin:0 0 16px;line-height:1.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{background:#f1edfa;color:#5a2fa0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:16px}.chip.on{background:#5a2fa0;color:#fff}
+.pri{background:linear-gradient(180deg,#5fd07a,#2fa84f);color:#fff;border-radius:16px;padding:15px 24px;font-size:18px;font-weight:900;box-shadow:0 5px 0 #1f7f3a}
+.sec{background:#ede7ff;color:#5a2fa0;border-radius:14px;padding:13px 18px;font-weight:800}
+.msg{background:#fff6dc;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;margin:0 0 14px;text-align:center}.msg.ok{background:#dcf7e6;color:#1a7a43}.msg.bad{background:#ffe3e3;color:#b3261e}
+.note{font-size:14px;color:#7a84a3;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e2b55;color:#fff;padding:13px 20px;border-radius:14px;display:none;z-index:50;max-width:90vw;text-align:center}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,193,7,.0)}50%{box-shadow:0 0 0 10px rgba(255,193,7,.45)}}
+@media(max-width:640px){.brand{font-size:17px}.sm{padding:8px 10px;font-size:13px}.sheet{padding:16px;border-radius:22px}}
+
+.tree{position:relative;width:100%;max-width:min(980px,calc((100vh - 300px)*1.19));min-width:300px;margin:0 auto;aspect-ratio:10/8.4;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0%,#e8f7ff 55%,#c9ef9f 56%,#9ddc78 100%)}
+.tree svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.75);border:4px dashed #d9a23a;display:grid;place-items:center;overflow:hidden;transition:.3s}
+.slot .q{font-size:clamp(22px,4vw,44px);color:#d9a23a;font-weight:900}
+.slot img,.card img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .em,.card .em{font-size:clamp(34px,6vw,70px);line-height:1}
+.slot.full{border:5px solid #fff;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:pop .5s}
+.slot.hl{animation:glow 1.1s infinite}
+.lbl{position:absolute;transform:translate(-50%,0);background:#fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:clamp(12px,1.8vw,19px);color:#1d3a8f;box-shadow:0 3px 8px rgba(0,0,0,.12);white-space:nowrap;opacity:0;transition:.3s}
+.lbl.on{opacity:1}
+.tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.card{width:110px;border-radius:20px;background:#fff;border:3px solid #ece4ff;padding:8px;text-align:center;box-shadow:0 5px 0 #e2dbf5;transition:.2s}
+.card .ph{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff6dc;display:grid;place-items:center}
+.card b{display:block;margin-top:6px;font-size:16px}.card.gone{visibility:hidden}.card.bad{animation:shake .45s;border-color:#ff6b5e}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 #e2dbf5}
+.up{position:absolute;right:6%;bottom:-2%;font-size:12px}
+@media(max-width:640px){.card{width:84px;padding:5px}.card b{font-size:13px}}
+</style></head><body>
+<header class="top"><div class="brand"><span>🌳</span>Отбасымның ағашы</div><div class="tb"><a class="sm" href="index.html#s-family">← Сайтқа</a><button class="sm voBtn" id="voBtn" onclick="say(intro())">🔊 Тыңда</button></div></header>
+<div class="wrap"><main class="sheet">
+<div class="chips"><button class="chip on" data-m="learn">👀 Танысайық</button><button class="chip" data-m="play">🎯 Ойнайық</button><button class="chip" data-m="mine">📷 Менің отбасым</button></div>
+<div class="msg" id="msg">Отбасы мүшелерін басып, атауын тыңда!</div>
+<div class="tree" id="tree"><svg class="bg" viewBox="0 0 1000 840" preserveAspectRatio="none" aria-hidden="true">
+<ellipse cx="500" cy="800" rx="380" ry="40" fill="#7cc95a"/>
+<path d="M455 840 C470 700 460 640 430 560 C400 500 330 470 300 430 L330 420 C370 450 430 480 470 520 C480 470 470 400 450 330 L500 320 L550 330 C530 400 520 470 530 520 C570 480 630 450 670 420 L700 430 C670 470 600 500 570 560 C540 640 530 700 545 840 Z" fill="#a86a3c"/>
+<path d="M480 840 C490 720 485 650 470 580" stroke="#8d5530" stroke-width="10" fill="none" opacity=".5"/>
+<g fill="#5fbf4a"><circle cx="500" cy="210" r="190"/><circle cx="300" cy="300" r="150"/><circle cx="700" cy="300" r="150"/><circle cx="380" cy="150" r="130"/><circle cx="620" cy="150" r="130"/><circle cx="500" cy="380" r="150"/><circle cx="210" cy="430" r="110"/><circle cx="790" cy="430" r="110"/></g>
+<g fill="#7dd361" opacity=".8"><circle cx="440" cy="140" r="80"/><circle cx="640" cy="230" r="70"/><circle cx="300" cy="260" r="60"/><circle cx="720" cy="390" r="55"/></g>
+<g fill="#ff6b8a"><circle cx="250" cy="360" r="12"/><circle cx="760" cy="350" r="12"/><circle cx="540" cy="90" r="12"/><circle cx="380" cy="420" r="12"/><circle cx="640" cy="440" r="12"/><circle cx="170" cy="470" r="12"/><circle cx="840" cy="480" r="12"/></g>
+</svg></div>
+<div class="tray" id="tray"></div>
+<div id="mineBox" style="display:none;margin-top:14px" class="note">📷 Әр шеңберді басып, отбасы мүшесінің суретін таңдаңыз. Суреттер тек осы құрылғыда сақталады, ешқайда жіберілмейді. <button class="sec" onclick="clearMine()">Суреттерді өшіру</button><input type="file" accept="image/*" id="file" style="display:none"></div>
+<p class="note" style="margin-top:16px">💡 Ата-анаға: ойыннан кейін балаңызбен нағыз отбасы суреттерін қарап, «Бұл кім? Ол саған кім болады?» деп сұраңыз. Нағашы ата мен нағашы әже туралы да әңгімелесіңіз.</p>
+</main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const FAM=[
+ {k:'ata',n:'Ата',acc:'Атаны',e:'👴',x:33,y:17,ex:'Ата — әкемнің әкесі.'},
+ {k:'aje',n:'Әже',acc:'Әжені',e:'👵',x:67,y:17,ex:'Әже — әкемнің анасы.'},
+ {k:'ake',n:'Әке',acc:'Әкені',e:'👨',x:33,y:43,ex:'Әке — менің әкем.'},
+ {k:'ana',n:'Ана',acc:'Ананы',e:'👩',x:67,y:43,ex:'Ана — менің анам.'},
+ {k:'aga',n:'Аға',acc:'Ағаны',e:'🧑',x:14,y:66,ex:'Аға — менен үлкен ер бала.'},
+ {k:'apke',n:'Әпке',acc:'Әпкені',e:'👧',x:32,y:68,ex:'Әпке — менен үлкен қыз.'},
+ {k:'men',n:'Мен',acc:'Өзіңді',e:'🧒',x:50,y:64,ex:'Бұл — мен!'},
+ {k:'ini',n:'Іні',acc:'Ініні',e:'👦',x:68,y:68,ex:'Іні — менен кіші ер бала.'},
+ {k:'sinli',n:'Сіңлі',acc:'Сіңліні',e:'👶',x:86,y:66,ex:'Сіңлі — менен кіші қыз.'}];
+/* дыбыс: audio/fam.mp3 ішіндегі бөліктер (жазылған соң толтырылады) */
+const FAM_OFF={"1":[0,5.303],"2":[5.803,8.701],"3":[9.201,11.393],"4":[11.893,14.114],"5":[14.614,16.479],"6":[16.979,18.941],"7":[19.441,21.925],"8":[22.425,24.843],"9":[25.343,26.718],"10":[27.218,29.518],"11":[30.018,32.427],"12":[32.927,34.042],"13":[34.542,35.683],"14":[36.183,37.293],"15":[37.793,38.9],"16":[39.4,40.511],"17":[41.011,42.149],"18":[42.649,43.865],"19":[44.365,45.441],"20":[45.941,47.218],"21":[47.718,51.015],"22":[51.515,52.737]}; let au=null,auEnd=0,raf=0;
+const VN={intro:1,learnIntro:2,win:21,bad:22};FAM.forEach((f,i)=>{f.vTap=3+i;f.vFind=12+i});
+function play(n){if(!FAM_OFF||!FAM_OFF[n])return false;try{if(!au){au=new Audio('audio/fam.mp3');au.preload='auto'}cancelAnimationFrame(raf);au.pause();const o=FAM_OFF[n];auEnd=o[1]+.05;const b=$('#voBtn');b.classList.add('talk');const go=()=>{au.currentTime=o[0];au.play().catch(()=>{});const t=()=>{if(au.currentTime>=auEnd||au.ended){au.pause();b.classList.remove('talk');return}raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)};au.readyState>=1?go():(au.addEventListener('loadedmetadata',go,{once:true}),au.load());return true}catch(e){return false}}
+function speakTTS(t){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?—-]/gu,''));u.lang='kk-KZ';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(v){const n=Array.isArray(v)?v[0]:v,t=Array.isArray(v)?v[1]:'';if(!play(n)&&t)speakTTS(t)}
+let mode='learn',order=[],cur=0,mine={};try{mine=JSON.parse(localStorage.getItem('ba-fam-mine')||'{}')}catch(e){}
+const pic=f=>mode==='mine'&&mine[f.k]?`<img src="${mine[f.k]}" alt="">`:`<img src="img/fam/${f.k}.webp" alt="" onerror="this.outerHTML='<span class=em>${f.e}</span>'">`;
+function intro(){return mode==='play'?[VN.intro,'Отбасымның ағашы! Отбасы мүшелерін тауып, ағашқа орналастыр.']:[VN.learnIntro,'Отбасы мүшелерін басып, атауын тыңда!']}
+function msg(t,c=''){const m=$('#msg');m.textContent=t;m.className='msg '+c}
+function draw(){const T=$('#tree');T.querySelectorAll('.slot,.lbl').forEach(e=>e.remove());
+ FAM.forEach((f,i)=>{const s=document.createElement('button');s.className='slot';s.style.left=f.x+'%';s.style.top=f.y+'%';s.dataset.k=f.k;s.setAttribute('aria-label',f.n);
+  const l=document.createElement('div');l.className='lbl';l.style.left=f.x+'%';l.style.top=(f.y+9.5)+'%';l.textContent=f.n;l.id='l-'+f.k;
+  if(mode!=='play'){s.classList.add('full');s.innerHTML=pic(f);l.classList.add('on')}else s.innerHTML='<span class="q">?</span>';
+  s.onclick=()=>slotTap(f,s);T.append(s,l)});
+ const tr=$('#tray');tr.innerHTML='';$('#mineBox').style.display=mode==='mine'?'':'none';
+ if(mode==='play'){shuffle(FAM.slice()).forEach(f=>{const c=document.createElement('button');c.className='card';c.dataset.k=f.k;c.innerHTML=`<div class="ph">${pic(f)}</div><b>${f.n}</b>`;c.onclick=()=>cardTap(f,c);tr.append(c)});order=shuffle(FAM.slice());cur=0;ask()}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function slotTap(f,s){if(mode==='learn'){s.style.transform='translate(-50%,-50%) scale(1.12)';setTimeout(()=>s.style.transform='',250);msg(f.ex,'ok');say([f.vTap,f.ex])}
+ else if(mode==='mine'){pick=f;$('#file').click()}}
+function ask(){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('hl'));if(cur>=order.length){msg('🎉 Жарайсың! Сен отбасыңды жақсы білесің!','ok');say([VN.win,'Жарайсың! Сен отбасыңды жақсы білесің!']);return}
+ const f=order[cur];document.querySelector(`.slot[data-k="${f.k}"]`).classList.add('hl');msg('🔍 '+f.acc+' тап!');setTimeout(()=>say([f.vFind,f.acc+' тап!']),300)}
+function cardTap(f,c){if(mode!=='play'||cur>=order.length)return;const want=order[cur];
+ if(f.k!==want.k){c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');msg('🙂 Қайта байқап көр!','bad');say([VN.bad,'Қайта байқап көр!']);return}
+ const s=document.querySelector(`.slot[data-k="${f.k}"]`);const a=c.getBoundingClientRect(),b=s.getBoundingClientRect();const fl=c.querySelector('.ph').cloneNode(true);Object.assign(fl.style,{position:'fixed',left:a.left+8+'px',top:a.top+8+'px',width:(a.width-16)+'px',zIndex:40,transition:'all .6s cubic-bezier(.5,0,.3,1)',borderRadius:'50%'});document.body.append(fl);c.classList.add('gone');
+ requestAnimationFrame(()=>Object.assign(fl.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px'}));
+ setTimeout(()=>{fl.remove();s.classList.remove('hl');s.classList.add('full');s.innerHTML=pic(f);$('#l-'+f.k).classList.add('on');msg('✅ '+f.ex,'ok');say([f.vTap,f.ex]);cur++;setTimeout(ask,2600)},620)}
+let pick=null;$('#file').onchange=e=>{const fl=e.target.files[0];if(!fl||!pick)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const g=c.getContext('2d');const m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);mine[pick.k]=c.toDataURL('image/jpeg',.8);try{localStorage.setItem('ba-fam-mine',JSON.stringify(mine))}catch(err){toast('Сурет сақталмады: орын жетпеді')}draw()};im.src=r.result};r.readAsDataURL(fl);e.target.value=''};
+function clearMine(){mine={};try{localStorage.removeItem('ba-fam-mine')}catch(e){}draw()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));msg(mode==='learn'?'Отбасы мүшелерін басып, атауын тыңда!':mode==='mine'?'📷 Шеңберді басып, өз отбасыңның суретін қой!':'');draw();if(mode!=='mine')say(intro())});
+draw();
+</script></body></html>

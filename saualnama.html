@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ата-аналарға арналған сауалнама</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Nunito,'Segoe UI',Arial,sans-serif;color:#1e2b55;background:#fdf8ef;background-image:radial-gradient(at 0 0,#fff1c9,transparent 45%),radial-gradient(at 100% 100%,#e3f1ff,transparent 50%);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}a{color:inherit}
+.top{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#1d3a8f}.brand span{font-size:28px;background:#ffe08a;border-radius:14px;padding:6px 9px}
+.tb{display:flex;gap:8px}.sm{background:#fff;border:1.5px solid #e6e2f0;border-radius:14px;padding:10px 14px;font-weight:800;color:#1d3a8f;text-decoration:none;font-size:15px}
+.voBtn{background:linear-gradient(180deg,#ffb020,#ff7a00);color:#fff;border-color:transparent;box-shadow:0 4px 0 #c75a00}.voBtn.talk{background:linear-gradient(180deg,#3fd07a,#1aa857);box-shadow:0 4px 0 #0f7a3c}
+.wrap{max-width:1200px;margin:auto;padding:0 20px 30px}
+.sheet{background:#fff;border-radius:28px;padding:24px;box-shadow:0 14px 40px rgba(29,58,143,.08)}
+h1{font-size:clamp(26px,3.4vw,40px);margin:0 0 8px;color:#1d3a8f;line-height:1.1}.lead{font-size:18px;color:#5b6685;margin:0 0 16px;line-height:1.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{background:#f1edfa;color:#5a2fa0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:16px}.chip.on{background:#5a2fa0;color:#fff}
+.pri{background:linear-gradient(180deg,#5fd07a,#2fa84f);color:#fff;border-radius:16px;padding:15px 24px;font-size:18px;font-weight:900;box-shadow:0 5px 0 #1f7f3a}
+.sec{background:#ede7ff;color:#5a2fa0;border-radius:14px;padding:13px 18px;font-weight:800}
+.msg{background:#fff6dc;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;margin:0 0 14px;text-align:center}.msg.ok{background:#dcf7e6;color:#1a7a43}.msg.bad{background:#ffe3e3;color:#b3261e}
+.note{font-size:14px;color:#7a84a3;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e2b55;color:#fff;padding:13px 20px;border-radius:14px;display:none;z-index:50;max-width:90vw;text-align:center}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,193,7,.0)}50%{box-shadow:0 0 0 10px rgba(255,193,7,.45)}}
+@media(max-width:640px){.brand{font-size:17px}.sm{padding:8px 10px;font-size:13px}.sheet{padding:16px;border-radius:22px}}
+
+.q{margin:22px 0}.q h2{font-size:21px;margin:0 0 4px}.q .note{margin:0 0 12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.g{background:#fff;border:3px solid #ece4ff;border-radius:18px;overflow:hidden;padding:0;text-align:left;position:relative}
+.g img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.g b{display:block;padding:8px 10px;font-size:14px;line-height:1.25}
+.g.on{border-color:#2fa84f;box-shadow:0 0 0 3px #bdf0cf}.g.on::after{content:'✓';position:absolute;top:8px;right:8px;background:#2fa84f;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:900}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.o{background:#f1edfa;color:#3b2a6b;border-radius:14px;padding:12px 16px;font-weight:800;font-size:16px}.o.on{background:#5a2fa0;color:#fff}
+textarea{width:100%;font:inherit;font-size:16px;border:2px solid #e6e2f0;border-radius:14px;padding:12px;min-height:90px}
+.done{text-align:center;padding:30px 10px}.done .em{font-size:70px}
+.res h3{margin:18px 0 8px;color:#1d3a8f}.row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-weight:700;font-size:15px}
+.row .b{height:22px;border-radius:999px;background:#f1edfa;overflow:hidden}.row .b i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7ad37f,#2fa84f)}
+</style></head><body>
+<header class="top"><div class="brand"><span>📝</span>Ата-аналар сауалнамасы</div><div class="tb"><a class="sm" href="#res" onclick="setTimeout(showRes,0)">📊 Нәтижелер</a><a class="sm" href="index.html#s-family">← Сайтқа</a></div></header>
+<div class="wrap"><main class="sheet" id="main">
+<h1>Балаңыз үйде қай ойынды ұнатады?</h1>
+<p class="lead">Құрметті ата-ана! Сауалнама 1 минут алады. Жауаптарыңыз ойындарды жақсартуға көмектеседі. Аты-жөніңіз сұралмайды.</p>
+<div class="q"><h2>1. Балаңызға ең ұнайтын ойындар (3-ке дейін таңдаңыз)</h2><p class="note">Суретті басыңыз.</p><div class="games" id="games"></div></div>
+<div class="q"><h2>2. Балаңыз сайттағы ойындарды қаншалықты жиі ойнайды?</h2><div class="opts" data-q="freq"></div></div>
+<div class="q"><h2>3. Үйде балаңызбен кім бірге ойнайды?</h2><p class="note">Бірнешеуін таңдауға болады.</p><div class="opts" data-q="who" data-multi="1"></div></div>
+<div class="q"><h2>4. Ойындардан кейін балаңызда қандай өзгеріс байқадыңыз?</h2><p class="note">Бірнешеуін таңдауға болады.</p><div class="opts" data-q="gain" data-multi="1"></div></div>
+<div class="q"><h2>5. Тілек-ұсынысыңыз (міндетті емес)</h2><textarea id="wish" maxlength="400" placeholder="Мысалы: ертегі ойындары көбірек болса..."></textarea></div>
+<button class="pri" id="send">✅ Жіберу</button>
+<p class="note" style="margin-top:14px">ℹ️ Жауаптар осы құрылғыда сақталады және осы беттің төменгі жағындағы «Жиналған жауаптар» бөлімінде диаграмма болып көрінеді. Ата-аналар жиналысында бір планшеттен кезекпен толтыруға ыңғайлы. Өз телефоныңыздан толтырсаңыз, «Тәрбиешіге жіберу» батырмасы арқылы жауабыңызды WhatsApp-қа жібере аласыз.</p>
+</main>
+<section class="sheet res" id="res" style="margin-top:20px"></section></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const GAMES=[['animals3d','Жануарды таны'],['balloons3d','Түсін тап: шарлар'],['shapes3d','3D пішіндер'],['count3d','Пішіндер қаласы'],['riddle','Жұмбақ шешейік'],['memory','Маскалар: жұбын тап'],['place','Көлеңкесін тап'],['seasons','Жыл мезгілдері'],['babies','Кімнің төлі?'],['homes','Кім қайда тұрады?'],['paint3d','3D бояу'],['studio','Шеберхана: боя'],['builder3d','3D конструктор'],['emotions3d','Көңіл күйді тап'],['bunny3d','Қоянша секір'],['moves3d','Қимылды қайтала'],['flower3d','Гүл өсіреміз'],['sink3d','Батады ма?']];
+const OPT={freq:['Күн сайын','Аптасына 2–3 рет','Аптасына 1 рет','Сирек'],who:['Анасы','Әкесі','Ата-әжесі','Бауырлары','Өзі жалғыз'],gain:['Сөздік қоры молайды','Зейіні артты','Түстер мен пішіндерді біледі','Сурет салуға қызығады','Қимылы белсенді','Сұрақ көп қояды']};
+let A={games:[],freq:'',who:[],gain:[]};
+$('#games').innerHTML=GAMES.map(([k,t])=>`<button class="g" data-k="${k}"><img src="img/cards/${k}.webp" alt="" loading="lazy"><b>${t}</b></button>`).join('');
+$('#games').querySelectorAll('.g').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=A.games.indexOf(k);if(i>=0)A.games.splice(i,1);else{if(A.games.length>=3){toast('3 ойыннан артық таңдауға болмайды');return}A.games.push(k)}b.classList.toggle('on',A.games.includes(k))});
+document.querySelectorAll('.opts').forEach(box=>{const q=box.dataset.q,m=box.dataset.multi;box.innerHTML=OPT[q].map(o=>`<button class="o">${o}</button>`).join('');box.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const v=b.textContent;if(m){const i=A[q].indexOf(v);i>=0?A[q].splice(i,1):A[q].push(v);b.classList.toggle('on')}else{A[q]=v;box.querySelectorAll('.o').forEach(x=>x.classList.toggle('on',x===b))}})});
+$('#send').onclick=()=>{if(!A.games.length){toast('Кемінде бір ойынды таңдаңыз 🙂');return}A.wish=$('#wish').value.trim();A.t=Date.now();let L=[];try{L=JSON.parse(localStorage.getItem('ba-survey')||'[]')}catch(e){}L.push(A);try{localStorage.setItem('ba-survey',JSON.stringify(L))}catch(e){}
+ const name=k=>(GAMES.find(g=>g[0]===k)||[k,k])[1];const txt='«Балдәуреннің цифрлық әлемі» сауалнамасы:\n1) Ұнайтын ойындар: '+A.games.map(name).join(', ')+'\n2) Жиілігі: '+(A.freq||'—')+'\n3) Бірге ойнайды: '+(A.who.join(', ')||'—')+'\n4) Өзгерістер: '+(A.gain.join(', ')||'—')+(A.wish?'\n5) Тілек: '+A.wish:'');
+ $('#main').innerHTML=`<div class="done"><div class="em">💛</div><h1>Рақмет, құрметті ата-ана!</h1><p class="lead">Жауабыңыз сақталды. Осы құрылғыда барлығы ${L.length} жауап жиналды.</p><p><a class="pri" style="text-decoration:none;display:inline-block" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">📲 Тәрбиешіге WhatsApp арқылы жіберу</a></p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="sec" onclick="location.reload()">➕ Келесі ата-ана толтырады</button><button class="sec" onclick="showRes();document.getElementById(\'res\').scrollIntoView()">📊 Нәтижелерді көру</button></p></div>`;window.scrollTo(0,0)};
+function showRes(){let L=[];try{L=JSON.parse(localStorage.getItem('ba-survey')||'[]')}catch(e){}const R=$('#res');const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ if(!L.length){R.innerHTML='<h1>📊 Жиналған жауаптар</h1><p class="lead">Әзірге жауап жоқ.</p>';return}
+ const nm=k=>(GAMES.find(g=>g[0]===k)||[k,k])[1];const cnt=f=>{const m={};L.forEach(a=>[].concat(f(a)||[]).forEach(v=>{if(v)m[v]=(m[v]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const bars=(t,E,n=x=>x)=>E.length?`<h3>${t}</h3>${E.map(([k,v])=>`<div class="row"><span>${esc(n(k))}</span><div class="b"><i style="width:${Math.round(v/E[0][1]*100)}%"></i></div><b>${v}</b></div>`).join('')}`:'';
+ const W=L.filter(a=>a.wish).slice(-8).reverse();
+ R.innerHTML=`<h1>📊 Жиналған жауаптар</h1><p class="lead">Осы құрылғыда барлығы <b>${L.length}</b> ата-ана жауап берді.</p>`+bars('Балаларға ең ұнайтын ойындар',cnt(a=>a.games),nm)+bars('Ойнау жиілігі',cnt(a=>a.freq))+bars('Үйде кіммен бірге ойнайды',cnt(a=>a.who))+bars('Ата-аналар байқаған өзгерістер',cnt(a=>a.gain))+(W.length?'<h3>Тілек-ұсыныстар</h3>'+W.map(a=>`<p class="note">💬 ${esc(a.wish)}</p>`).join(''):'')+'<p><button class="sec" id="svc">Жауаптарды тазалау</button></p>';
+ $('#svc').onclick=e=>{if(e.target._c){localStorage.removeItem('ba-survey');showRes()}else{e.target._c=1;e.target.textContent='Растау: барлығын тазалау'}}}
+showRes();
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3000)}
+</script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Үйдегі көмекшім — апталық челлендж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Nunito,'Segoe UI',Arial,sans-serif;color:#1e2b55;background:#fdf8ef;background-image:radial-gradient(at 0 0,#fff1c9,transparent 45%),radial-gradient(at 100% 100%,#e3f1ff,transparent 50%);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}a{color:inherit}
+.top{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#1d3a8f}.brand span{font-size:28px;background:#ffe08a;border-radius:14px;padding:6px 9px}
+.tb{display:flex;gap:8px}.sm{background:#fff;border:1.5px solid #e6e2f0;border-radius:14px;padding:10px 14px;font-weight:800;color:#1d3a8f;text-decoration:none;font-size:15px}
+.voBtn{background:linear-gradient(180deg,#ffb020,#ff7a00);color:#fff;border-color:transparent;box-shadow:0 4px 0 #c75a00}.voBtn.talk{background:linear-gradient(180deg,#3fd07a,#1aa857);box-shadow:0 4px 0 #0f7a3c}
+.wrap{max-width:1200px;margin:auto;padding:0 20px 30px}
+.sheet{background:#fff;border-radius:28px;padding:24px;box-shadow:0 14px 40px rgba(29,58,143,.08)}
+h1{font-size:clamp(26px,3.4vw,40px);margin:0 0 8px;color:#1d3a8f;line-height:1.1}.lead{font-size:18px;color:#5b6685;margin:0 0 16px;line-height:1.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{background:#f1edfa;color:#5a2fa0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:16px}.chip.on{background:#5a2fa0;color:#fff}
+.pri{background:linear-gradient(180deg,#5fd07a,#2fa84f);color:#fff;border-radius:16px;padding:15px 24px;font-size:18px;font-weight:900;box-shadow:0 5px 0 #1f7f3a}
+.sec{background:#ede7ff;color:#5a2fa0;border-radius:14px;padding:13px 18px;font-weight:800}
+.msg{background:#fff6dc;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;margin:0 0 14px;text-align:center}.msg.ok{background:#dcf7e6;color:#1a7a43}.msg.bad{background:#ffe3e3;color:#b3261e}
+.note{font-size:14px;color:#7a84a3;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e2b55;color:#fff;padding:13px 20px;border-radius:14px;display:none;z-index:50;max-width:90vw;text-align:center}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,193,7,.0)}50%{box-shadow:0 0 0 10px rgba(255,193,7,.45)}}
+@media(max-width:640px){.brand{font-size:17px}.sm{padding:8px 10px;font-size:13px}.sheet{padding:16px;border-radius:22px}}
+
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.who input{font:inherit;font-size:18px;padding:12px 14px;border:2px solid #e6e2f0;border-radius:14px;min-width:220px;flex:1}
+.grid{overflow-x:auto}table{border-collapse:separate;border-spacing:6px;width:100%;min-width:720px}
+th{font-size:15px;color:#5b6685;font-weight:900;padding:4px}th.day.today{color:#fff;background:#5a2fa0;border-radius:12px}
+td.task{text-align:left;font-weight:800;font-size:16px;white-space:nowrap}td.task .ti{width:64px;height:64px;border-radius:12px;background:#fff6dc;display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;overflow:hidden;font-size:28px}td.task .ti img{width:100%;height:100%;object-fit:cover}
+td.task button{background:none;padding:0;font-weight:800;color:inherit;font-size:16px;text-align:left}
+.cell{width:100%;aspect-ratio:1;min-width:52px;border-radius:16px;background:#f5f3fb;border:2px dashed #ddd6ef;font-size:30px;display:grid;place-items:center;color:#c9c1de}
+.cell.on{background:radial-gradient(circle,#fff3b0,#ffd54a);border:2px solid #f0b400;color:#fff;animation:pop .45s}
+.cell.on::after{content:'⭐';font-size:32px}.cell:not(.on)::after{content:'＋'}
+.tot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0}.big{font-size:30px;font-weight:900;color:#d9a23a}
+.bar{flex:1;min-width:200px;height:20px;border-radius:999px;background:#f1edfa;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd54a,#ff9f1a);width:0;transition:width .5s}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+dialog{border:0;border-radius:24px;padding:20px;width:min(760px,94vw)}dialog::backdrop{background:rgba(20,20,50,.55)}dialog img{width:100%;border-radius:12px}
+.burst{position:fixed;pointer-events:none;font-size:28px;z-index:60;transition:all .9s ease-out}
+</style></head><body>
+<header class="top"><div class="brand"><span>🏡</span>Үйдегі көмекшім</div><div class="tb"><a class="sm" href="index.html#s-family">← Сайтқа</a><button class="sm voBtn" id="voBtn" onclick="say([1,'Үйдегі көмекшім! Бүгін үйде қалай көмектестің? Ата-анаң жұлдыз береді.'])">🔊 Тыңда</button></div></header>
+<div class="wrap"><main class="sheet">
+<h1>Апталық челлендж: «Үйдегі көмекшім»</h1>
+<p class="lead">Бала күн сайын үйде көмектеседі, ата-анасы әр істің тұсына ⭐ қояды. Апта соңында балаға сертификат беріледі!</p>
+<div class="who"><input id="nm" maxlength="40" placeholder="Баланың аты, мысалы: Айару"><button class="sec" onclick="newWeek()">🔄 Жаңа апта</button></div>
+<div class="grid"><table id="tbl"></table></div>
+<div class="tot"><span class="big" id="cnt">⭐ 0</span><div class="bar"><i id="bar"></i></div><span id="goal" class="note"></span></div>
+<div class="acts"><button class="pri" onclick="cert()">🏅 Сертификат алу</button></div>
+<p class="note" style="margin-top:16px">💡 Ата-анаға: жұлдызды бала өзі басса, қуанышы еселенеді. Әр жұлдыздан кейін «Рақмет, көмекшім!» деп мақтаңыз. Деректер тек осы құрылғыда сақталады.</p>
+</main></div>
+<dialog id="dlg"><img id="cimg" alt="Сертификат"><p class="note">Сурет жүктеледі. Телефонда жүктелмесе, суретті ұзақ басып сақтаңыз. Тәрбиешіге жіберуге болады.</p><button class="sec" onclick="dlg.close()">Жабу</button></dialog>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const TASKS=[['dish','🍽️','Ыдыс жинадым'],['flower','🪴','Гүл суардым'],['toys','🧸','Ойыншықтарымды жинадым'],['bed','🛏️','Төсегімді жинадым'],['pet','🐱','Үй жануарына тамақ бердім'],['table','🥣','Дастарқан жаюға көмектестім']];
+const DAYS=['Дс','Сс','Ср','Бс','Жм','Сн','Жс'],GOAL=20;
+const FAM_OFF={"1":[0,5.378],"2":[5.878,7.636],"3":[8.136,11.329],"4":[11.829,16.553],"5":[17.053,18.166],"6":[18.666,19.8],"7":[20.3,21.895],"8":[22.395,23.783],"9":[24.283,26.195],"10":[26.695,28.767]};let au=null,raf=0;
+function play(n){if(!FAM_OFF||!FAM_OFF[n])return false;try{if(!au){au=new Audio('audio/home.mp3');au.preload='auto'}cancelAnimationFrame(raf);au.pause();const o=FAM_OFF[n],b=$('#voBtn');b.classList.add('talk');const go=()=>{au.currentTime=o[0];au.play().catch(()=>{});const t=()=>{if(au.currentTime>=o[1]+.05||au.ended){au.pause();b.classList.remove('talk');return}raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)};au.readyState>=1?go():(au.addEventListener('loadedmetadata',go,{once:true}),au.load());return true}catch(e){return false}}
+function say(v){if(!play(v[0])){try{const u=new SpeechSynthesisUtterance(v[1]);u.lang='kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
+let S={name:'',marks:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('ba-helper')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ba-helper',JSON.stringify(S))}catch(e){}};
+const today=(new Date().getDay()+6)%7;
+function render(){let h='<tr><th></th>'+DAYS.map((d,i)=>`<th class="day ${i===today?'today':''}">${d}</th>`).join('')+'</tr>';
+ TASKS.forEach(([k,e,l],ti)=>{h+=`<tr><td class="task"><button onclick="say([${3+ti},'${l}'])"><span class="ti"><img src="img/home/${k}.webp" alt="" onerror="this.outerHTML='${e}'"></span>${l}</button></td>`+DAYS.map((d,di)=>`<td><button class="cell ${S.marks[k+di]?'on':''}" data-id="${k+di}" aria-label="${l}, ${d}"></button></td>`).join('')+'</tr>'});
+ $('#tbl').innerHTML=h;$('#tbl').querySelectorAll('.cell').forEach(c=>c.onclick=()=>toggle(c));tot()}
+function tot(){const n=Object.values(S.marks).filter(Boolean).length;$('#cnt').textContent='⭐ '+n;$('#bar').style.width=Math.min(100,n/GOAL*100)+'%';$('#goal').textContent=n>=GOAL?'🎉 Мақсат орындалды! Сертификатты ал!':'Мақсат: '+GOAL+' жұлдыз';return n}
+function toggle(c){const id=c.dataset.id;S.marks[id]=!S.marks[id];save();c.classList.toggle('on',S.marks[id]);const n=tot();
+ if(S.marks[id]){burst(c);const di=+id.slice(-1),dayDone=TASKS.every(t=>S.marks[t[0]+di]);if(n===GOAL)say([4,'Апта аяқталды! Сен — нағыз көмекші! Сертификатыңды ал!']);else if(dayDone)say([5,'Тамаша! Бүгінгі барлық істі орындадың!']);else say([2,'Жарайсың, көмекшім!'])}}
+function burst(c){const r=c.getBoundingClientRect();for(let i=0;i<6;i++){const s=document.createElement('span');s.className='burst';s.textContent=['⭐','✨','💛'][i%3];s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.append(s);requestAnimationFrame(()=>{const a=i/6*6.28;s.style.transform=`translate(${Math.cos(a)*70}px,${Math.sin(a)*70}px) scale(.6)`;s.style.opacity=0});setTimeout(()=>s.remove(),950)}}
+function newWeek(){if(!confirm('Жұлдыздар тазаланады. Жаңа апта бастаймыз ба?'))return;S.marks={};save();render()}
+$('#nm').value=S.name||'';$('#nm').oninput=e=>{S.name=e.target.value;save()};
+function wrap(g,t,x,y,w,lh){const ws=t.split(' ');let line='';for(const wd of ws){if(g.measureText(line+wd).width>w&&line){g.fillText(line.trim(),x,y);line=wd+' ';y+=lh}else line+=wd+' '}g.fillText(line.trim(),x,y);return y}
+function cert(){const n=tot();if(n<1){toast('Алдымен бірнеше жұлдыз жина 🙂');return}const W=1400,H=990,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#fff8e1');gr.addColorStop(1,'#fdeccb');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='#d9a23a';g.lineWidth=18;g.strokeRect(30,30,W-60,H-60);g.strokeStyle='#1d3a8f';g.lineWidth=4;g.strokeRect(62,62,W-124,H-124);
+ g.textAlign='center';g.fillStyle='#d9a23a';g.font='900 40px Nunito,Arial';g.fillText('№21 «Алпамыс» бөбекжай-балабақшасы',W/2,150);
+ g.fillStyle='#1d3a8f';g.font='900 110px Nunito,Arial';g.fillText('СЕРТИФИКАТ',W/2,280);
+ g.font='800 40px Nunito,Arial';g.fillStyle='#5b6685';g.fillText('беріледі',W/2,345);
+ g.fillStyle='#5a2fa0';g.font='900 84px Nunito,Arial';g.fillText(S.name||'Үйдегі көмекші',W/2,460);
+ g.fillStyle='#1e2b55';g.font='700 40px Nunito,Arial';wrap(g,'Апта бойы үйде ата-анасына көмектесіп, «Үйдегі үздік көмекші» атанғаны үшін!',W/2,550,1050,54);
+ g.font='900 64px Nunito,Arial';g.fillStyle='#ff9f1a';g.fillText('⭐ '+n+' жұлдыз',W/2,720);
+ const d=new Date();g.font='700 30px Nunito,Arial';g.fillStyle='#5b6685';g.textAlign='left';g.fillText('Күні: '+d.toLocaleDateString('kk-KZ'),140,870);
+ g.textAlign='right';g.fillText('Тәрбиеші: ________________',W-140,870);
+ g.font='120px serif';g.textAlign='center';g.fillText('🏅',W-220,250);g.fillText('🏡',220,250);
+ const url=c.toDataURL('image/png');$('#cimg').src=url;const a=document.createElement('a');a.href=url;a.download='sertifikat-komekshi.png';document.body.append(a);a.click();a.remove();$('#dlg').showModal();say([4,'Апта аяқталды! Сен — нағыз көмекші! Сертификатыңды ал!'])}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+const dlg=$('#dlg');render();
+</script></body></html>
