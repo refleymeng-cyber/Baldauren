@@ -554,8 +554,8 @@ body{background:linear-gradient(180deg,#d6eaff,#fdf8ef 420px)}
 <div class="ghead"><div class="ghtxt">
   <h1>Интерактивті ойындар 🎈</h1>
   <p>Интерактивті тақтада, планшетте немесе компьютерде ойнауға болады: суретті <b>сүйреп апар</b> немесе алдымен суретті, сосын орнын <b>басып таңда</b>.</p>
-  <div class="age3" id="ageBar"><span class="agechip">🎒 Мектеп жасындағы балалар</span></div>
-  <p class="src">Ойындар мектеп жасындағы балаларға арналған. 11 ойын «ЭКО AI» жобасынан алынды.</p>
+  <div class="age3" id="ageBar"><span class="agechip">🎒 Мектеп жасына дейінгі балалар</span></div>
+  <p class="src">Ойындар мектеп жасына дейінгі балаларға арналған. 11 ойын «ЭКО AI» жобасынан алынды.</p>
 </div><div class="ghimg"><img src="img/hero.webp" alt="Балалар мен робот планшетте ойнап отыр"><span class="b3">15 нағыз 3D ойын</span></div></div>
 <div id="gameGrid"></div>
 
@@ -824,7 +824,7 @@ const GAMES = [
   { id: 'seasons', t: 'Жыл мезгілдері', d: 'Суретті өз мезгіліне апар: қыс, көктем, жаз, күз', th: 'img/season_au.webp', run: () => gSort({ intro: 'Бұл қай мезгілге тән? Дұрыс ағашқа апар 🍂❄️🌷☀️', done: 'Жыл мезгілдерін жақсы білесің!', cats: D.seasons.cats, items: D.seasons.items, n: [8, 14, 22] }) },
   { id: 'habitat', t: 'Кім қайда мекендейді?', d: 'Жануарларды ферма, орман, теңіз және мұзды өлкеге орналастыр', th: 'img/hab_c_sea.webp', run: () => gSort({ intro: 'Жануар қайда өмір сүреді? Дұрыс суретке апар 🐄🦊🐬🐧', done: 'Жануарлардың мекенін жақсы білесің!', cats: D.habitats.cats, items: D.habitats.items, n: [8, 12, 16] }) },
   { id: 'homes', t: 'Кім қайда тұрады?', d: 'Қоян, балық, құс, ара, көртышқанның үйін тап', th: 'img/home_hive.webp', run: () => gPick(homeRounds().map(r => ({ ...r, after: homeAfter[r.q.split(' ')[0]] || r.after })), 'Барлығының үйін таптың! 🏡') },
-  { id: 'babies', t: 'Кімнің төлі?', d: 'Сиыр, жылқы, қой, ешкі және олардың төлдері', th: 'img/baby_horse.webp', run: () => gPick(babyRounds(), 'Төлдердің атын білесің! 🐮🐴🐑🐐') },
+  { id: 'babies', t: 'Ненің төлі?', d: 'Сиыр, жылқы, қой, ешкі және олардың төлдері', th: 'img/baby_horse.webp', run: () => gPick(babyRounds(), 'Төлдердің атын білесің! 🐮🐴🐑🐐') },
   { id: 'growth', t: 'Қызанақ қалай өседі?', d: 'Өсу кезеңдерін ретімен орналастыр', th: 'img/grow_8.webp', run: gSeq },
   { id: 'memory', t: 'Маскалар: жұбын тап', d: 'Есте сақтау ойыны: бірдей маскаларды тап', th: 'img/mask_earth.webp', contain: true, run: gMemory },
   { id: 'studio', t: 'Шеберхана: боя да сыз', d: 'Суретті бояу шелегімен боя, сызық бойымен жүргіз', th: 'img/paint_turtle_t.webp', contain: true, run: gStudio },

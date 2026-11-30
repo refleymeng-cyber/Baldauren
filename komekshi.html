@@ -42,7 +42,7 @@ dialog{border:0;border-radius:24px;padding:20px;width:min(760px,94vw)}dialog::ba
 <div class="acts"><button class="pri" onclick="cert()">🏅 Сертификат алу</button></div>
 <p class="note" style="margin-top:16px">💡 Ата-анаға: жұлдызды бала өзі басса, қуанышы еселенеді. Әр жұлдыздан кейін «Рақмет, көмекшім!» деп мақтаңыз. Деректер тек осы құрылғыда сақталады.</p>
 </main></div>
-<dialog id="dlg"><img id="cimg" alt="Сертификат"><p class="note">Сурет жүктеледі. Телефонда жүктелмесе, суретті ұзақ басып сақтаңыз. Тәрбиешіге жіберуге болады.</p><button class="sec" onclick="dlg.close()">Жабу</button></dialog>
+<dialog id="dlg"><img id="cimg" alt="Сертификат"><p class="note">Сурет жүктеледі. Телефонда жүктелмесе, суретті ұзақ басып сақтаңыз. Педагогке жіберуге болады.</p><button class="sec" onclick="dlg.close()">Жабу</button></dialog>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -74,7 +74,7 @@ function cert(){const n=tot();if(n<1){toast('Алдымен бірнеше жұ�
  g.fillStyle='#1e2b55';g.font='700 40px Nunito,Arial';wrap(g,'Апта бойы үйде ата-анасына көмектесіп, «Үйдегі үздік көмекші» атанғаны үшін!',W/2,550,1050,54);
  g.font='900 64px Nunito,Arial';g.fillStyle='#ff9f1a';g.fillText('⭐ '+n+' жұлдыз',W/2,720);
  const d=new Date();g.font='700 30px Nunito,Arial';g.fillStyle='#5b6685';g.textAlign='left';g.fillText('Күні: '+d.toLocaleDateString('kk-KZ'),140,870);
- g.textAlign='right';g.fillText('Тәрбиеші: ________________',W-140,870);
+ g.textAlign='right';g.fillText('Педагог: ________________',W-140,870);
  g.font='120px serif';g.textAlign='center';g.fillText('🏅',W-220,250);g.fillText('🏡',220,250);
  const url=c.toDataURL('image/png');$('#cimg').src=url;const a=document.createElement('a');a.href=url;a.download='sertifikat-komekshi.png';document.body.append(a);a.click();a.remove();$('#dlg').showModal();say([4,'Апта аяқталды! Сен — нағыз көмекші! Сертификатыңды ал!'])}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
